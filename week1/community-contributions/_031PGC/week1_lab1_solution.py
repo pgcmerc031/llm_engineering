@@ -1,14 +1,17 @@
 import os
 from dotenv import load_dotenv
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scraper import fetch_website_contents
-
 from openai import OpenAI
 
 msjGeneral = ""
 
 def carga_key():
+    global msjGeneral
     isOk = False
-    load_dotenv(override=True)
+    load_dotenv(override=True)#se usa para cargar las variables de entorno
     api_key_openAI = os.getenv('OPENAI_API_KEY')
 
     # Check the key
